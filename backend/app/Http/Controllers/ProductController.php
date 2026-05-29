@@ -67,7 +67,7 @@ class ProductController extends Controller
         //
         $product->delete();
         return response()->json([
-            'message' => 'Product successfully archive',
+            'message' => 'Product successfully archived!',
         ], 201);
     }
 }

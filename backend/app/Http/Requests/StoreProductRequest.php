@@ -12,7 +12,7 @@ class StoreProductRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,14 +24,13 @@ class StoreProductRequest extends FormRequest
     {
         return [
             //
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'price' => 'required|nullable|min:0',
-            'stock_quantity' => 'required|integer|min:0',
-            'category' => 'required|string',
-            'image_url' => 'nullable|url' ,
-            
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer', 'min:0'],
+            'category' => ['required', 'string'],
+            'image_url' => ['nullable', 'url'],
         ];
-        
+
     }
 }
